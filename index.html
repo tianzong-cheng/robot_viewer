@@ -2428,6 +2428,282 @@
             color: var(--text-primary);
         }
 
+        /* Collider Editor floating panel */
+        #floating-collider-editor-panel {
+            top: 80px;
+            right: 20px;
+            width: 320px;
+            height: 400px;
+            transition: all 0.4s var(--spring);
+            display: none;
+            flex-direction: column;
+        }
+
+        #floating-collider-editor-panel .floating-panel-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        #floating-collider-editor-panel.maximized {
+            height: calc(100vh - 100px) !important;
+        }
+
+        /* Collider Editor styles */
+        .collider-section {
+            margin-bottom: 8px;
+            padding: 6px 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+
+        [data-theme="light"] .collider-section {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .collider-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .collider-link-list, .collider-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .collider-link-item, .collider-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 11px;
+            color: var(--text-primary);
+        }
+
+        .collider-link-item:hover, .collider-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        [data-theme="light"] .collider-link-item,
+        [data-theme="light"] .collider-item {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        [data-theme="light"] .collider-link-item:hover,
+        [data-theme="light"] .collider-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        .collider-link-item.selected, .collider-item.selected {
+            background: rgba(0, 170, 255, 0.15);
+            border-color: rgba(0, 170, 255, 0.4);
+        }
+
+        .collider-count-badge {
+            background: rgba(255, 190, 56, 0.3);
+            color: #ffbe38;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            min-width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .collider-type-label {
+            background: rgba(0, 170, 255, 0.2);
+            color: #4fc3f7;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            flex-shrink: 0;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .collider-name {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 11px;
+        }
+
+        .collider-delete-btn {
+            background: rgba(255, 80, 80, 0.15);
+            color: #ff5050;
+            border: none;
+            border-radius: 4px;
+            padding: 2px 6px;
+            cursor: pointer;
+            font-size: 11px;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+
+        .collider-delete-btn:hover {
+            background: rgba(255, 80, 80, 0.3);
+        }
+
+        .collider-add-buttons {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+
+        .collider-add-btn {
+            flex: 1;
+            padding: 4px 8px;
+            background: rgba(0, 170, 255, 0.1);
+            border: 1px solid rgba(0, 170, 255, 0.3);
+            border-radius: 6px;
+            color: #4fc3f7;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .collider-add-btn:hover {
+            background: rgba(0, 170, 255, 0.2);
+            border-color: rgba(0, 170, 255, 0.5);
+        }
+
+        .collider-slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 6px;
+        }
+
+        .collider-slider-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .collider-slider-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .collider-slider {
+            flex: 1;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .collider-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #4fc3f7;
+            cursor: pointer;
+            border: 2px solid var(--bg-primary);
+        }
+
+        .collider-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #4fc3f7;
+            cursor: pointer;
+            border: 2px solid var(--bg-primary);
+        }
+
+        [data-theme="light"] .collider-slider {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .collider-value-input-container {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .collider-value-input {
+            width: 50px;
+            padding: 2px 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 10px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        [data-theme="light"] .collider-value-input {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.15);
+        }
+
+        .collider-value-input::-webkit-outer-spin-button,
+        .collider-value-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .collider-value-input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        .collider-value-input:focus {
+            outline: none;
+            border-color: #4fc3f7;
+        }
+
+        .collider-value-unit {
+            font-size: 10px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .collider-export-btn {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            background: rgba(0, 200, 100, 0.15);
+            border: 1px solid rgba(0, 200, 100, 0.4);
+            border-radius: 8px;
+            color: #4caf50;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .collider-export-btn:hover {
+            background: rgba(0, 200, 100, 0.25);
+            border-color: rgba(0, 200, 100, 0.6);
+        }
+
         #model-list {
             flex: 1;
             min-height: 0;
@@ -2958,6 +3234,9 @@
                     <button class="tool-button" id="open-editor-btn">
                         <span class="tool-button-text" data-i18n="edit"></span>
                     </button>
+                    <button class="tool-button" id="toggle-collider-editor-panel">
+                        <span class="tool-button-text" data-i18n="colliderEditor"></span>
+                    </button>
                 </div>
 
                 <div class="control-bar-divider"></div>
@@ -3112,6 +3391,16 @@
                 </div>
                 <div id="code-editor-content">
                     <div id="code-editor-wrapper" style="height: 100%;"></div>
+                </div>
+            </div>
+            <div id="floating-collider-editor-panel" class="floating-panel" style="display: none;">
+                <div class="floating-panel-header">
+                    <span data-i18n="colliderEditor"></span>
+                    <button class="panel-maximize-btn" data-panel-id="floating-collider-editor-panel">⛶</button>
+                    <button class="panel-close-btn" data-panel="floating-collider-editor-panel">✕</button>
+                </div>
+                <div class="floating-panel-content" id="collider-editor-content">
+                    <div class="empty-state" data-i18n="noModelLoaded"></div>
                 </div>
             </div>
         </div>

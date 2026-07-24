@@ -127,7 +127,27 @@ export const translations = {
         'downloadFailed': '下载失败',
         'fileDownloaded': '文件已下载',
         'emptyContent': '编辑器内容为空，无法加载',
-        'fileType': '文件类型'
+        'fileType': '文件类型',
+
+        // 碰撞体编辑器
+        'colliderEditor': '碰撞体编辑器',
+        'noModelLoaded': '未加载模型',
+        'selectLink': '选择链接',
+        'addCollider': '添加碰撞体',
+        'colliders': '碰撞体',
+        'position': '位置',
+        'rotation': '旋转',
+        'radius': '半径',
+        'length': '长度',
+        'size': '尺寸',
+        'deleteCollider': '删除碰撞体',
+        'exportURDF': '导出URDF',
+        'cylinder': '圆柱',
+        'box': '长方体',
+        'sphere': '球体',
+        'shape': '形状',
+        'noColliders': '无碰撞体',
+        'collisionEdited': '碰撞体已修改'
     },
     'en-US': {
         // Top control bar
@@ -250,7 +270,27 @@ export const translations = {
         'downloadFailed': 'Download failed',
         'fileDownloaded': 'File downloaded',
         'emptyContent': 'Editor content is empty, cannot load',
-        'fileType': 'File Type'
+        'fileType': 'File Type',
+
+        // Collider Editor
+        'colliderEditor': 'Collider Editor',
+        'noModelLoaded': 'No model loaded',
+        'selectLink': 'Select Link',
+        'addCollider': 'Add Collider',
+        'colliders': 'Colliders',
+        'position': 'Position',
+        'rotation': 'Rotation',
+        'radius': 'Radius',
+        'length': 'Length',
+        'size': 'Size',
+        'deleteCollider': 'Delete Collider',
+        'exportURDF': 'Export URDF',
+        'cylinder': 'Cylinder',
+        'box': 'Box',
+        'sphere': 'Sphere',
+        'shape': 'Shape',
+        'noColliders': 'No colliders',
+        'collisionEdited': 'Colliders modified'
     }
 };
 

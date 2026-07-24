@@ -13,6 +13,7 @@ import { ModelGraphView } from './views/ModelGraphView.js';
 import { FileTreeView } from './views/FileTreeView.js';
 import { CodeEditorManager } from './controllers/CodeEditorManager.js';
 import { MeasurementController } from './controllers/MeasurementController.js';
+import { ColliderEditorController } from './controllers/ColliderEditorController.js';
 import { USDViewerManager } from './renderer/USDViewerManager.js';
 import { MujocoSimulationManager } from './renderer/MujocoSimulationManager.js';
 import { i18n } from './utils/i18n.js';
@@ -37,6 +38,7 @@ class App {
         this.measurementController = null;
         this.usdViewerManager = null;
         this.mujocoSimulationManager = null;
+        this.colliderEditorController = null;
         this.currentModel = null;
         this.currentMJCFFile = null;
         this.currentMJCFModel = null;
@@ -249,6 +251,9 @@ class App {
 
             // Initialize measurement controller
             this.measurementController = new MeasurementController(this.sceneManager);
+
+            // Initialize collider editor controller
+            this.colliderEditorController = new ColliderEditorController(this.sceneManager, this.fileHandler);
 
             // Associate measurement controller with model graph view
             if (this.modelGraphView) {
@@ -492,6 +497,11 @@ class App {
             this.sceneManager.setGroundVisible(true);
             this.jointControlsUI.setupJointControls(model);
 
+            // Setup collider editor for the new model
+            if (this.colliderEditorController) {
+                this.colliderEditorController.setModel(model);
+            }
+
             // Draw model graph
             if (this.modelGraphView) {
                 this.modelGraphView.drawModelGraph(model);
@@ -540,6 +550,11 @@ class App {
             // Clear editor content (mesh files don't need editing)
             if (this.codeEditorManager) {
                 this.codeEditorManager.clearEditor();
+            }
+
+            // Clear collider editor for mesh files
+            if (this.colliderEditorController) {
+                this.colliderEditorController.setModel(null);
             }
         }
 
@@ -910,6 +925,11 @@ class App {
                 span.textContent = i18n.t(key);
                 span.setAttribute('data-i18n', key);
             }
+        }
+
+        // Re-render collider editor panel
+        if (this.colliderEditorController) {
+            this.colliderEditorController.render();
         }
     }
 

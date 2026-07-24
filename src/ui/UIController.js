@@ -286,7 +286,8 @@ export class UIController {
             'floating-files-panel': 'toggle-files-panel',
             'floating-joints-panel': 'toggle-joints-panel',
             'floating-model-tree': 'toggle-model-tree',
-            'floating-help-panel': 'help-button'
+            'floating-help-panel': 'help-button',
+            'floating-collider-editor-panel': 'toggle-collider-editor-panel'
         };
 
         const closeButtons = document.querySelectorAll('.panel-close-btn');
