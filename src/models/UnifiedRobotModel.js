@@ -49,6 +49,7 @@ export class Link {
         this.inertial = null; // InertialProperties
         this.threeObject = null; // Three.js object
         this.userData = {}; // User-defined data (for adapters to store additional information)
+        this._collidersEdited = false; // True when any collision in this link was added/modified/deleted
     }
 }
 
@@ -74,6 +75,8 @@ export class CollisionGeometry {
         this.origin = { xyz: [0, 0, 0], rpy: [0, 0, 0] };
         this.geometry = null; // GeometryType
         this.threeObject = null; // Three.js Mesh
+        this.edited = false; // True when user modifies this collider
+        this.isOriginal = true; // True for colliders from original model, false for user-added
     }
 }
 

@@ -69,6 +69,9 @@ export class URDFAdapter {
         // Enhance materials for better lighting (MuJoCo style)
         this.enhanceMaterials(robot);
 
+        // Extract collision data from scene graph into unified model
+        this.extractCollisionsFromScene(model);
+
         return model;
     }
 
@@ -197,6 +200,82 @@ export class URDFAdapter {
         // We mainly extract metadata, actual meshes are in threeObject
 
         return link;
+    }
+
+    /**
+     * Extract collision data from Three.js scene graph and populate link.collisions[]
+     * urdf-loader puts collision data as isURDFCollider groups in the scene graph,
+     * but does not populate the unified model's collisions array.
+     * @param {UnifiedRobotModel} model
+     */
+    static extractCollisionsFromScene(model) {
+        if (!model.threeObject) return;
+
+        // Build a map of Three.js URDFLink objects to model Link objects
+        const linkThreeMap = new Map();
+        model.links.forEach((link) => {
+            if (link.threeObject) {
+                linkThreeMap.set(link.threeObject, link);
+            }
+        });
+
+        // Traverse scene graph for collider groups
+        model.threeObject.traverse((child) => {
+            if (!child.isURDFCollider) return;
+
+            // Find parent link by walking up
+            let parent = child.parent;
+            let link = null;
+            while (parent) {
+                if (linkThreeMap.has(parent)) {
+                    link = linkThreeMap.get(parent);
+                    break;
+                }
+                parent = parent.parent;
+            }
+            if (!link) return;
+
+            // Determine geometry type from child meshes
+            let geometryType = 'mesh';
+            let geometryParams = {};
+
+            child.traverse((node) => {
+                if (node.isMesh && node.geometry) {
+                    const geo = node.geometry;
+                    const s = node.scale;
+                    if (geo.type === 'CylinderGeometry' || geo.type === 'CapsuleGeometry') {
+                        // urdf-loader uses unit geometry (r=1, h=1) with mesh scale for actual size
+                        geometryType = 'cylinder';
+                        geometryParams.radius = s.x;
+                        geometryParams.length = s.y;
+                    } else if (geo.type === 'BoxGeometry') {
+                        // urdf-loader uses unit box (1,1,1) with mesh scale for actual size
+                        geometryType = 'box';
+                        geometryParams.size = [s.x, s.y, s.z];
+                    } else if (geo.type === 'SphereGeometry') {
+                        geometryType = 'sphere';
+                        geometryParams.radius = s.x;
+                    }
+                }
+            });
+
+            const collision = new CollisionGeometry();
+            collision.name = child.name || `collision_${link.collisions.length}`;
+            collision.threeObject = child;
+            collision.isOriginal = true;
+            collision.edited = false;
+
+            // Extract origin from the collider group's position/rotation
+            collision.origin = {
+                xyz: [child.position.x, child.position.y, child.position.z],
+                rpy: [child.rotation.x, child.rotation.y, child.rotation.z]
+            };
+
+            // Store geometry info
+            collision.geometry = { type: geometryType, ...geometryParams };
+
+            link.collisions.push(collision);
+        });
     }
 
     static convertJoint(urdfJoint) {
