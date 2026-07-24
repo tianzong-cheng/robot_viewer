@@ -400,6 +400,65 @@ export class VisualizationManager {
     }
 
     /**
+     * Register a programmatically-added collider group
+     * Applies collision material and adds to tracking arrays
+     * @param {THREE.Group} colliderGroup - Group with isURDFCollider = true
+     */
+    addCollider(colliderGroup) {
+        this.colliders.push(colliderGroup);
+        colliderGroup.visible = this.showCollision;
+
+        // Apply collision material to child meshes
+        colliderGroup.traverse((child) => {
+            if (child.isMesh) {
+                if (!child.userData.originalMaterial) {
+                    child.userData.originalMaterial = child.material;
+                }
+
+                child.material = new THREE.MeshPhongMaterial({
+                    transparent: true,
+                    opacity: 0.35,
+                    shininess: 2.5,
+                    premultipliedAlpha: true,
+                    color: 0xffbe38,
+                    polygonOffset: true,
+                    polygonOffsetFactor: -1,
+                    polygonOffsetUnits: -1,
+                });
+
+                child.castShadow = false;
+                child.receiveShadow = false;
+                child.raycast = () => {};
+
+                if (!this.collisionMeshes.includes(child)) {
+                    this.collisionMeshes.push(child);
+                }
+            }
+        });
+    }
+
+    /**
+     * Unregister a collider group
+     * Removes from tracking arrays (does not dispose geometry)
+     * @param {THREE.Group} colliderGroup
+     */
+    removeCollider(colliderGroup) {
+        const idx = this.colliders.indexOf(colliderGroup);
+        if (idx !== -1) {
+            this.colliders.splice(idx, 1);
+        }
+
+        colliderGroup.traverse((child) => {
+            if (child.isMesh) {
+                const meshIdx = this.collisionMeshes.indexOf(child);
+                if (meshIdx !== -1) {
+                    this.collisionMeshes.splice(meshIdx, 1);
+                }
+            }
+        });
+    }
+
+    /**
      * Toggle shadow casting/receiving
      */
     toggleShadow(show, renderer, directionalLight) {

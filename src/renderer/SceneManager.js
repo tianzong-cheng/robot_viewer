@@ -9,6 +9,7 @@ import { ConstraintManager } from './ConstraintManager.js';
 import { CoordinateAxesManager } from './CoordinateAxesManager.js';
 import { HighlightManager } from './HighlightManager.js';
 import { MeasurementManager } from './MeasurementManager.js';
+import { ColliderEditorVisualization } from './ColliderEditorVisualization.js';
 
 /**
  * SceneManager - Core scene management and coordination
@@ -94,6 +95,7 @@ export class SceneManager {
         this.axesManager = new CoordinateAxesManager(this);
         this.highlightManager = new HighlightManager(this);
         this.measurementManager = new MeasurementManager(this);
+        this.colliderEditorVisualization = new ColliderEditorVisualization(this);
 
         // Current model
         this.currentModel = null;
@@ -305,6 +307,7 @@ export class SceneManager {
         this.constraintManager.clear();
         this.measurementManager.clear();
         this.highlightManager.clearHighlight();
+        this.colliderEditorVisualization.clear();
 
         // Clear drag controls
         if (this.dragControls) {
