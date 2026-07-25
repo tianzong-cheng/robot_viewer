@@ -2430,12 +2430,12 @@
 
         /* Collider Editor floating panel */
         #floating-collider-editor-panel {
-            top: 80px;
-            right: 20px;
-            width: 320px;
-            height: 400px;
+            top: calc(80px + 340px + 20px);
+            left: calc(100vw - 360px - 20px);
+            width: 360px;
+            height: calc((100vh - 80px - 340px - 60px) * 0.5);
             transition: all 0.4s var(--spring);
-            display: none;
+            display: flex;
             flex-direction: column;
         }
 
@@ -2443,9 +2443,23 @@
             flex: 1;
             min-height: 0;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Empty state in collider editor should be centered */
+        #collider-editor-content > .empty-state {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
         }
 
         #floating-collider-editor-panel.maximized {
+            top: 80px !important;
+            left: 20px !important;
+            width: calc(100vw - 40px) !important;
             height: calc(100vh - 100px) !important;
         }
 
@@ -2847,10 +2861,10 @@
 
         /* Code editor panel */
         #code-editor-panel {
-            top: calc(80px + 340px + 20px);
+            top: calc(80px + 340px + 20px + (100vh - 80px - 340px - 60px) * 0.5 + 20px);
             left: calc(100vw - 360px - 20px);
             width: 360px;
-            height: calc(100vh - 80px - 340px - 40px);
+            height: calc((100vh - 80px - 340px - 60px) * 0.5);
             display: none;
             transition: all 0.4s var(--spring);
         }
@@ -3231,11 +3245,11 @@
                     <button class="tool-button" id="toggle-model-tree">
                         <span class="tool-button-text" data-i18n="structure"></span>
                     </button>
+                    <button class="tool-button active" id="toggle-collider-editor-panel">
+                        <span class="tool-button-text" data-i18n="collider"></span>
+                    </button>
                     <button class="tool-button" id="open-editor-btn">
                         <span class="tool-button-text" data-i18n="edit"></span>
-                    </button>
-                    <button class="tool-button" id="toggle-collider-editor-panel">
-                        <span class="tool-button-text" data-i18n="colliderEditor"></span>
                     </button>
                 </div>
 
@@ -3393,7 +3407,7 @@
                     <div id="code-editor-wrapper" style="height: 100%;"></div>
                 </div>
             </div>
-            <div id="floating-collider-editor-panel" class="floating-panel" style="display: none;">
+            <div id="floating-collider-editor-panel" class="floating-panel">
                 <div class="floating-panel-header">
                     <span data-i18n="colliderEditor"></span>
                     <button class="panel-maximize-btn" data-panel-id="floating-collider-editor-panel">⛶</button>

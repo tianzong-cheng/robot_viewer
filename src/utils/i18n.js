@@ -130,6 +130,7 @@ export const translations = {
         'fileType': '文件类型',
 
         // 碰撞体编辑器
+        'collider': '碰撞体',
         'colliderEditor': '碰撞体编辑器',
         'noModelLoaded': '未加载模型',
         'selectLink': '选择链接',
@@ -273,8 +274,9 @@ export const translations = {
         'fileType': 'File Type',
 
         // Collider Editor
+        'collider': 'Collider',
         'colliderEditor': 'Collider Editor',
-        'noModelLoaded': 'No model loaded',
+        'noModelLoaded': 'No Model Loaded',
         'selectLink': 'Select Link',
         'addCollider': 'Add Collider',
         'colliders': 'Colliders',
